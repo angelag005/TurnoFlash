@@ -1,7 +1,7 @@
-package com.example.turnoflash_cuentas.Respository;
+package com.turnoflash.demo.repository;
 
-import com.example.turnoflash_cuentas.Model.Cuentas;
-import com.example.turnoflash_cuentas.Model.Cuentas;
+
+import com.turnoflash.demo.model.Cuentas;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

@@ -1,7 +1,7 @@
-package com.example.turnoflash_cuentas.Service;
+package com.turnoflash.demo.service;
 
-import com.example.turnoflash_cuentas.Model.Cuentas;
-import com.example.turnoflash_cuentas.Respository.CuentaRepository;
+import com.turnoflash.demo.model.Cuentas;
+import com.turnoflash.demo.repository.CuentaRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

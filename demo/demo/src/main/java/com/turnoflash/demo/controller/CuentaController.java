@@ -1,7 +1,7 @@
-package com.example.turnoflash_cuentas.Controller;
+package com.turnoflash.demo.controller;
 
-import com.example.turnoflash_cuentas.Model.Cuentas;
-import com.example.turnoflash_cuentas.Service.CuentaService;
+import com.turnoflash.demo.model.Cuentas;
+import com.turnoflash.demo.service.CuentaService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
