@@ -2,28 +2,36 @@
 package com.turnoflash.demo.model;
 
 import jakarta.persistence.*;
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = "productos")
+@Schema(description = "Información de los productos registrados en TurnoFlash")
 public class Producto {
 
     @Id
     @Column(name = "id_producto")
+    @Schema(description = "Identificador del producto", example = "1")
     private Long idProducto;
 
     @Column(nullable = false, length = 100)
+    @Schema(description = "Nombre del producto", example = "Teclado")
     private String nombre;
 
+    @Schema(description = "Descripción del producto", example = "Teclado inalámbrico")
     private String descripcion;
 
     @Column(nullable = false)
+    @Schema(description = "Cantidad disponible del producto", example = "20")
     private Integer cantidad;
 
     @Column(precision = 10, scale = 2)
+    @Schema(description = "Precio del producto", example = "85000.00")
     private BigDecimal precio;
 
     @Column(name = "stock_minimo")
+    @Schema(description = "Cantidad mínima de existencias", example = "5")
     private Integer stockMinimo;
 
     public Producto() {
