@@ -1,31 +1,56 @@
 package com.turnoflash.demo.model;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
 @Table(name = "cuentas")
+@Schema(description = "Información de una cuenta registrada en TurnoFlash")
 public class Cuenta {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_cuenta")
+    @Schema(
+            description = "Identificador único de la cuenta, autoincrementable",
+            example = "1"
+    )
     private Integer id_cuenta;
 
     @Column(nullable = false, length = 20)
+    @Schema(
+            description = "Tipo de cuenta o movimiento",
+            example = "INGRESO",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private String tipo;
 
     @Column(length = 150)
+    @Schema(
+            description = "Concepto o descripción de la cuenta",
+            example = "Pago de pedido #10"
+    )
     private String concepto;
 
     @Column(nullable = false, precision = 10, scale = 2)
+    @Schema(
+            description = "Valor monetario de la cuenta",
+            example = "25000.00",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private BigDecimal valor;
 
+    @Schema(
+            description = "Fecha asociada al registro de la cuenta",
+            example = "2026-12-10"
+    )
     private LocalDate fecha;
 
     @ManyToOne
     @JoinColumn(name = "id_pedido")
+    @Schema(description = "Pedido asociado a la cuenta")
     private Pedido pedido;
 
     public Cuenta() {
