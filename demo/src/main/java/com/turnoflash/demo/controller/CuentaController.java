@@ -67,6 +67,7 @@ public class CuentaController {
                     description = "No existe una cuenta con el identificador indicado"
             )
     })
+
     @GetMapping("/{id}")
     public ResponseEntity<Cuenta> buscarPorId(
             @Parameter(
@@ -99,6 +100,7 @@ public class CuentaController {
                     description = "Los datos enviados no son válidos"
             )
     })
+
     @PostMapping
     public Cuenta guardar(
             @io.swagger.v3.oas.annotations.parameters.RequestBody(

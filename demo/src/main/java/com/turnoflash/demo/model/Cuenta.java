@@ -19,6 +19,11 @@ public class Cuenta {
     )
     private Integer id_cuenta;
 
+
+    @JoinColumn(name = "id_pedido")
+    @Schema(description = "Pedido asociado a la cuenta")
+    private Integer id_pedido;
+
     @Column(nullable = false, length = 20)
     @Schema(
             description = "Tipo de cuenta o movimiento",
@@ -48,10 +53,12 @@ public class Cuenta {
     )
     private LocalDate fecha;
 
+    /*
     @ManyToOne
     @JoinColumn(name = "id_pedido")
     @Schema(description = "Pedido asociado a la cuenta")
     private Pedido pedido;
+    */
 
     public Cuenta() {
     }
@@ -62,6 +69,14 @@ public class Cuenta {
 
     public void setId_cuenta(Integer id_cuenta) {
         this.id_cuenta = id_cuenta;
+    }
+
+    public Integer getId_pedido() {
+        return id_pedido;
+    }
+
+    public void setId_pedido(Integer id_pedido) {
+        this.id_pedido = id_pedido;
     }
 
     public String getTipo() {
@@ -96,11 +111,5 @@ public class Cuenta {
         this.fecha = fecha;
     }
 
-    public Pedido getPedido() {
-        return pedido;
-    }
 
-    public void setPedido(Pedido pedido) {
-        this.pedido = pedido;
-    }
 }
